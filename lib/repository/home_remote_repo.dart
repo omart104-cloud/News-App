@@ -39,4 +39,18 @@ class HomeRemoteRepo extends HomeRepo {
       throw Exception();
     }
   }
+
+  @override
+  Future<NewsResponse> searchNews(String query) async {
+    try {
+      Response response = await apiManager.get(
+        "/v2/everything",
+        queryParameters: {"q": query},
+      );
+
+      return NewsResponse.fromJson(response.data);
+    } catch (e) {
+      throw Exception();
+    }
+  }
 }

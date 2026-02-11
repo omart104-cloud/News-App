@@ -1,15 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:loader_overlay/loader_overlay.dart';
-import 'package:news_c17_st/core/api_manager.dart';
 import 'package:news_c17_st/models/category_model.dart';
-import 'package:news_c17_st/screens/bloc/cubit.dart';
-import 'package:news_c17_st/screens/bloc/states.dart';
-import 'package:news_c17_st/screens/news_data.dart';
 import 'package:news_c17_st/screens/views/app_drawer.dart';
 import 'package:news_c17_st/screens/views/categories_view.dart';
 import 'package:news_c17_st/screens/views/sources_view.dart';
+import 'package:news_c17_st/screens/news_data.dart';
+import 'package:news_c17_st/screens/widgets/search_widget.dart';
 
 class HomeScreen extends StatefulWidget {
   static const String routeName = "/";
@@ -21,21 +16,50 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  bool isSearching = false;
+
   @override
   Widget build(BuildContext context) {
-    return LoaderOverlay(
-      child: Scaffold(
-        drawer: AppDrawer(onDrawerClicked: onDrawerClicked),
-        appBar: AppBar(
-          centerTitle: true,
-          title: Text(
-            selectedCategory == null ? "Home" : selectedCategory!.label,
-          ),
-        ),
-        body: selectedCategory == null
-            ? CategoriesView(onCategoryClicked: onCategoryClicked)
-            : SourcesView(catId: selectedCategory!.id),
+    return Scaffold(
+      drawer: isSearching ? null : AppDrawer(onDrawerClicked: onDrawerClicked),
+      appBar: AppBar(
+        centerTitle: true,
+        automaticallyImplyLeading: !isSearching,
+        leading: isSearching
+            ? null
+            : Builder(builder: (context) {
+                return IconButton(
+                  icon: const Icon(Icons.menu),
+                  onPressed: () => Scaffold.of(context).openDrawer(),
+                );
+              }),
+        titleSpacing: isSearching ? 15 : null,
+        title: isSearching
+            ? SearchWidget(onClose: () {
+                setState(() {
+                  isSearching = false;
+                });
+              })
+            : Text(
+                selectedCategory == null ? "Home" : selectedCategory!.label,
+              ),
+        actions: [
+          if (!isSearching && selectedCategory != null)
+            IconButton(
+              icon: const Icon(Icons.search),
+              onPressed: () {
+                setState(() {
+                  isSearching = true;
+                });
+              },
+            ),
+        ],
       ),
+      body: isSearching
+          ? const NewsData()
+          : selectedCategory == null
+              ? CategoriesView(onCategoryClicked: onCategoryClicked)
+              : SourcesView(catId: selectedCategory!.id),
     );
   }
 

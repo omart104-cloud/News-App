@@ -21,6 +21,7 @@ dependencies:
   connectivity_plus: ^6.1.5
   injectable: ^2.7.1+4
   get_it: ^9.2.0
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   flutter_test:

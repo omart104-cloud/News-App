@@ -1,25 +1,18 @@
 import 'package:bloc/bloc.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:news_c17_st/core/dio_interceptor.dart';
 import 'package:news_c17_st/models/news_response.dart';
 import 'package:news_c17_st/models/sources_response.dart';
 import 'package:news_c17_st/repository/home_repo.dart';
 import 'package:news_c17_st/screens/bloc/states.dart';
-import 'package:pretty_dio_logger/pretty_dio_logger.dart';
-
-import '../../core/constants.dart';
-import '../../core/constants.dart' as AppConstants;
 
 @injectable
 class HomeCubit extends Cubit<HomeStates> {
   HomeRepo repo;
 
-  HomeCubit(this.repo) : super(HomeInitState()) ;
+  HomeCubit(this.repo) : super(HomeInitState());
 
   static HomeCubit get(context) => BlocProvider.of(context);
-
 
   int selectedIndex = 0;
   List<Sources> sources = [];
@@ -39,7 +32,7 @@ class HomeCubit extends Cubit<HomeStates> {
       articles = newsResponse.articles ?? [];
       emit(GetNewsSuccessState());
     } catch (e) {
-      emit(GetSourcesErrorState());
+      emit(GetNewsErrorState());
     }
   }
 
@@ -50,9 +43,22 @@ class HomeCubit extends Cubit<HomeStates> {
       sources = sourcesResponse.sources ?? [];
 
       emit(GetSourcesSuccessState());
-      getNewsData(sources[selectedIndex].id ?? "");
+      if (sources.isNotEmpty) {
+        getNewsData(sources[selectedIndex].id ?? "");
+      }
     } catch (e) {
       emit(GetSourcesErrorState());
+    }
+  }
+
+  Future<void> searchNews(String query) async {
+    emit(SearchLoadingState());
+    try {
+      NewsResponse newsResponse = await repo.searchNews(query);
+      articles = newsResponse.articles ?? [];
+      emit(SearchSuccessState());
+    } catch (e) {
+      emit(SearchErrorState());
     }
   }
 }

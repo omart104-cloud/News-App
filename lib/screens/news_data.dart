@@ -13,7 +13,7 @@ class NewsData extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<HomeCubit, HomeStates>(
       listener: (context, state) {
-        if (state is GetNewsLoadingState) {
+        if (state is GetNewsLoadingState || state is SearchLoadingState) {
           context.loaderOverlay.show();
         } else {
           context.loaderOverlay.hide();
@@ -21,7 +21,7 @@ class NewsData extends StatelessWidget {
       },
       builder: (context, state) {
         if (HomeCubit.get(context).articles.isEmpty) {
-          return Center(child: Text("No Data"));
+          return const Center(child: Text("No Data"));
         }
         return ListView.builder(
           itemCount: HomeCubit.get(context).articles.length,
