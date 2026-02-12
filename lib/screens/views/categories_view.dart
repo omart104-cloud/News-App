@@ -16,15 +16,15 @@ class CategoriesView extends StatelessWidget {
       color: ThemeCubit.get(context).baseColors.background,
       child: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding: const EdgeInsets.all(16.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 "Good Morning\nHere is Some News For You",
-                style: GoogleFonts.poppins(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
+                style: GoogleFonts.inter(
+                  fontSize: 25,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               SizedBox(height: 18),
@@ -37,28 +37,36 @@ class CategoriesView extends StatelessWidget {
                     onTap: () {
                       onCategoryClicked(categories[index]);
                     },
-                    child: Stack(
-                      alignment: index.isOdd
-                          ? Alignment.bottomLeft
-                          : Alignment.bottomRight,
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(18),
-                          child: Image.asset(categories[index].image),
-                        ),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade900,
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                      child: Stack(
+                        alignment: index.isOdd
+                            ? Alignment.bottomLeft
+                            : Alignment.bottomRight,
+                        children: [
+                          Align(
+                            alignment: index.isEven ? Alignment.centerLeft : Alignment.centerRight,
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(18),
+                              child: Image.asset(categories[index].image,height: 220,width: MediaQuery.of(context).size.width * 0.50,fit: BoxFit.cover,),
+                            ),
+                          ),
                         Container(
                           padding: EdgeInsets.only(
-                            left: index.isOdd ? 0 : 12,
-                            right: index.isEven ? 0 : 12,
+                            left: index.isOdd ? 0 : 20,
+                            right: index.isEven ? 0 : 20,
                           ),
 
                           margin: EdgeInsets.only(
-                            bottom: 24,
-                            left: index.isOdd ? 12 : 0,
-                            right: index.isEven ? 12 : 0,
+                            bottom: 20,
+                            left: index.isOdd ? 16 : 0,
+                            right: index.isEven ? 16 : 0,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.5),
+                            color: Colors.white.withOpacity(0.5),
                             borderRadius: BorderRadius.circular(50),
                           ),
                           child: Row(
@@ -72,8 +80,8 @@ class CategoriesView extends StatelessWidget {
                               ),
                               Text(
                                 "View All",
-                                style: GoogleFonts.poppins(
-                                  fontSize: 24,
+                                style: GoogleFonts.inter(
+                                  fontSize: 25,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -85,22 +93,24 @@ class CategoriesView extends StatelessWidget {
                           ),
                         ),
                         Positioned(
-                          bottom: 120,
-                          left: index.isOdd ? 35 : null,
-                          right: index.isOdd ? null : 35,
+                          bottom: 130,
+                          left: index.isOdd ? 15 : null,
+                          right: index.isOdd ? null : 15,
 
                           child: Text(
                             categories[index].label,
-                            style: GoogleFonts.poppins(
-                              fontSize: 24,
+                            style: GoogleFonts.inter(
+                              color: Colors.white,
+                              fontSize: 30,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
                         ),
                       ],
                     ),
-                  );
-                },
+                    )
+                    );
+                  },
                 itemCount: categories.length,
               ),
             ],

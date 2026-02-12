@@ -19,12 +19,12 @@ class ArticleItem extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         margin: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: Colors.blue.shade50,
-          border: Border.all(color: Colors.black),
+          color: Colors.white,
+          border: Border.all(color: Colors.black ,),
           borderRadius: BorderRadius.circular(18),
         ),
         child: Column(
-          spacing: 4,
+          spacing: 5,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ClipRRect(
@@ -42,23 +42,14 @@ class ArticleItem extends StatelessWidget {
             ),
             Text(
               article.title ?? "",
-              maxLines: 1,
-              style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.bold),
-            ),
-            Text(
-              article.description ?? "",
               maxLines: 2,
-              style: GoogleFonts.inter(
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-                color: Colors.grey,
-              ),
+              style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.black),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(article.author?.split(" ").first ?? "Unknown"),
-                Text(article.publishedAt?.substring(0, 10) ?? ""),
+                Text("By: ${article.author ?? "Unknown"}", style: GoogleFonts.inter(color: Colors.grey.shade600)),
+                Text(article.publishedAt?.substring(0, 10) ?? "", style: GoogleFonts.inter(color: Colors.grey.shade600)),
               ],
             ),
           ],

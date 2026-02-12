@@ -27,22 +27,24 @@ class _HomeScreenState extends State<HomeScreen> {
         automaticallyImplyLeading: !isSearching,
         leading: isSearching
             ? null
-            : Builder(builder: (context) {
-                return IconButton(
-                  icon: const Icon(Icons.menu),
-                  onPressed: () => Scaffold.of(context).openDrawer(),
-                );
-              }),
+            : Builder(
+                builder: (context) {
+                  return IconButton(
+                    icon: const Icon(Icons.menu),
+                    onPressed: () => Scaffold.of(context).openDrawer(),
+                  );
+                },
+              ),
         titleSpacing: isSearching ? 15 : null,
         title: isSearching
-            ? SearchWidget(onClose: () {
-                setState(() {
-                  isSearching = false;
-                });
-              })
-            : Text(
-                selectedCategory == null ? "Home" : selectedCategory!.label,
-              ),
+            ? SearchWidget(
+                onClose: () {
+                  setState(() {
+                    isSearching = false;
+                  });
+                },
+              )
+            : Text(selectedCategory == null ? "Home" : selectedCategory!.label),
         actions: [
           if (!isSearching && selectedCategory != null)
             IconButton(
@@ -58,8 +60,8 @@ class _HomeScreenState extends State<HomeScreen> {
       body: isSearching
           ? const NewsData()
           : selectedCategory == null
-              ? CategoriesView(onCategoryClicked: onCategoryClicked)
-              : SourcesView(catId: selectedCategory!.id),
+          ? CategoriesView(onCategoryClicked: onCategoryClicked)
+          : SourcesView(catId: selectedCategory!.id),
     );
   }
 
