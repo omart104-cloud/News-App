@@ -1,12 +1,13 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:news_c17_st/models/category_model.dart';
 import 'package:news_c17_st/models/news_response.dart';
 import 'package:news_c17_st/models/sources_response.dart';
 import 'package:news_c17_st/repository/home_repo.dart';
 import 'package:news_c17_st/screens/bloc/states.dart';
 
-@injectable
+@lazySingleton
 class HomeCubit extends Cubit<HomeStates> {
   HomeRepo repo;
 
@@ -17,11 +18,33 @@ class HomeCubit extends Cubit<HomeStates> {
   int selectedIndex = 0;
   List<Sources> sources = [];
   List<Articles> articles = [];
+  CategoryModel? selectedCategory;
+  bool isSearching = false;
 
   onTabChanges(int index) {
     selectedIndex = index;
     emit(HomeOnTabChanged());
     getNewsData(sources[selectedIndex].id ?? "");
+  }
+
+  void onCategorySelected(CategoryModel category) {
+    selectedCategory = category;
+    emit(HomeCategorySelectedState());
+  }
+
+  void onBackToCategories() {
+    selectedCategory = null;
+    emit(HomeReturnToCategoriesState());
+  }
+
+  void enableSearch() {
+    isSearching = true;
+    emit(HomeSearchState());
+  }
+
+  void disableSearch() {
+    isSearching = false;
+    emit(HomeSearchState());
   }
 
   Future<void> getNewsData(String sourceId) async {

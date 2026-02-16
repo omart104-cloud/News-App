@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:news_c17_st/models/news_response.dart';
 import 'package:news_c17_st/screens/widgets/article_details_bottom_sheet.dart';
 
@@ -20,7 +21,7 @@ class ArticleItem extends StatelessWidget {
         margin: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: Colors.white,
-          border: Border.all(color: Colors.black ,),
+          border: Border.all(color: Colors.black),
           borderRadius: BorderRadius.circular(18),
         ),
         child: Column(
@@ -34,8 +35,19 @@ class ArticleItem extends StatelessWidget {
                 height: 220,
                 width: double.infinity,
                 fit: BoxFit.cover,
-                placeholder: (context, url) =>
-                    const Center(child: CircularProgressIndicator()),
+                placeholder: (context, url) => Shimmer(
+                  duration: const Duration(seconds: 3),
+                  interval: const Duration(seconds: 1),
+                  color: Colors.white,
+                  colorOpacity: 0.5,
+                  enabled: true,
+                  direction: const ShimmerDirection.fromLTRB(),
+                  child: Container(
+                    color: Colors.grey.shade300,
+                    height: 220,
+                    width: double.infinity,
+                  ),
+                ),
                 errorWidget: (context, url, error) =>
                     const Center(child: Icon(Icons.error)),
               ),
@@ -43,13 +55,23 @@ class ArticleItem extends StatelessWidget {
             Text(
               article.title ?? "",
               maxLines: 2,
-              style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.black),
+              style: GoogleFonts.inter(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
+              ),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text("By: ${article.author ?? "Unknown"}", style: GoogleFonts.inter(color: Colors.grey.shade600)),
-                Text(article.publishedAt?.substring(0, 10) ?? "", style: GoogleFonts.inter(color: Colors.grey.shade600)),
+                Text(
+                  "By: ${article.author ?? "Unknown"}",
+                  style: GoogleFonts.inter(color: Colors.grey.shade600),
+                ),
+                Text(
+                  article.publishedAt?.substring(0, 10) ?? "",
+                  style: GoogleFonts.inter(color: Colors.grey.shade600),
+                ),
               ],
             ),
           ],
