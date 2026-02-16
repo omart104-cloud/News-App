@@ -63,7 +63,7 @@ class AppDrawer extends StatelessWidget {
                     ),
                     Padding(
                       padding: const EdgeInsets.all(16.0),
-                      child: Divider(thickness: 2,),
+                      child: Divider(thickness: 2),
                     ),
                     Padding(
                       padding: const EdgeInsets.all(12.0),
@@ -73,7 +73,7 @@ class AppDrawer extends StatelessWidget {
                           Row(
                             children: [
                               Image.asset("assets/images/theme.png"),
-                              SizedBox(width: 12,),
+                              SizedBox(width: 12),
                               Text(
                                 "Theme",
                                 style: GoogleFonts.inter(

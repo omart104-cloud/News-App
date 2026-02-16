@@ -28,7 +28,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i195.HomeRepo>(
       () => _i955.HomeRemoteRepo(gh<_i331.ApiManager>()),
     );
-    gh.factory<_i712.HomeCubit>(() => _i712.HomeCubit(gh<_i195.HomeRepo>()));
+    gh.lazySingleton<_i712.HomeCubit>(
+      () => _i712.HomeCubit(gh<_i195.HomeRepo>()),
+    );
     return this;
   }
 }

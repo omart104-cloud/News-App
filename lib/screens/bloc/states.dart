@@ -21,3 +21,9 @@ class SearchLoadingState extends HomeStates {}
 class SearchSuccessState extends HomeStates {}
 
 class SearchErrorState extends HomeStates {}
+
+class HomeCategorySelectedState extends HomeStates {}
+
+class HomeReturnToCategoriesState extends HomeStates {}
+
+class HomeSearchState extends HomeStates {}
