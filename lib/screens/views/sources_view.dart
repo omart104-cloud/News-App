@@ -57,7 +57,7 @@ class _SourcesViewState extends State<SourcesView> {
           );
         }
         if (state is GetSourcesErrorState) {
-          return const Center(child: Text("Error Loading Sources"));
+          return  Center(child: Text(state.error));
         }
 
         return Column(

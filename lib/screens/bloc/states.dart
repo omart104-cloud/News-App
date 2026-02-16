@@ -8,7 +8,10 @@ class GetSourcesLoadingState extends HomeStates {}
 
 class GetSourcesSuccessState extends HomeStates {}
 
-class GetSourcesErrorState extends HomeStates {}
+class GetSourcesErrorState extends HomeStates {
+  String error;
+  GetSourcesErrorState(this.error);
+}
 
 class GetNewsLoadingState extends HomeStates {}
 

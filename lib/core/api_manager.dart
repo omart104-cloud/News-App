@@ -2,6 +2,9 @@ import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
+import 'package:news_c17_st/models/news_response.dart';
+import 'package:news_c17_st/models/sources_response.dart';
+
 import 'constants.dart' as AppConstants;
 import 'dio_interceptor.dart';
 
@@ -19,8 +22,6 @@ class ApiManager {
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
-          // Uncomment if needed:
-          // 'x-api-key': AppConstants.APIKEY,
         },
         validateStatus: (status) {
           return status != null && status < 500;
@@ -44,7 +45,6 @@ class ApiManager {
     ]);
   }
 
-  // GET request with proper error handling
   Future<Response> get(
     String endpoint, {
     Map<String, dynamic>? queryParameters,
@@ -64,7 +64,6 @@ class ApiManager {
     }
   }
 
-  // POST request with proper error handling
   Future<Response> post(
     String endpoint, {
     dynamic data,
@@ -86,7 +85,27 @@ class ApiManager {
     }
   }
 
-  // Centralized error handling
+  Future<SourcesResponse> getSources(String categoryId) async {
+    final response = await get(
+      "/v2/top-headlines/sources",
+      queryParameters: {"category": categoryId},
+    );
+    return SourcesResponse.fromJson(response.data);
+  }
+
+  Future<NewsResponse> getNewsData(String sourceId) async {
+    final response = await get(
+      "/v2/everything",
+      queryParameters: {"sources": sourceId},
+    );
+    return NewsResponse.fromJson(response.data);
+  }
+
+  Future<NewsResponse> searchNews(String query) async {
+    final response = await get("/v2/everything", queryParameters: {"q": query});
+    return NewsResponse.fromJson(response.data);
+  }
+
   Exception _handleDioError(DioException error) {
     switch (error.type) {
       case DioExceptionType.connectionTimeout:
@@ -109,7 +128,6 @@ class ApiManager {
         return Exception('Security certificate error');
 
       case DioExceptionType.unknown:
-      default:
         if (error.message?.contains('SocketException') ?? false) {
           return Exception('No internet connection');
         }
