@@ -74,14 +74,16 @@ class _SourcesViewState extends State<SourcesView> {
                 labelStyle: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
+                  color: Theme.of(context).colorScheme.secondary
                 ),
                 unselectedLabelStyle: GoogleFonts.inter(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
+                  color: Theme.of(context).colorScheme.secondary
                 ),
-                labelColor: const Color(0xFF1C1C1C),
-                unselectedLabelColor: const Color(0xFF1C1C1C),
-                indicatorColor: const Color(0xFF1C1C1C),
+                labelColor: Theme.of(context).colorScheme.secondary,
+                unselectedLabelColor: Theme.of(context).colorScheme.secondary,
+                indicatorColor: Theme.of(context).colorScheme.secondary,
                 padding: EdgeInsets.zero,
                 tabAlignment: TabAlignment.start,
                 tabs: cubit.sources

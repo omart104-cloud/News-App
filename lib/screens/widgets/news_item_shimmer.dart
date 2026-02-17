@@ -10,14 +10,14 @@ class NewsItemShimmer extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       margin: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: Colors.black),
+        color: Theme.of(context).colorScheme.primary,
+        border: Border.all(color: Theme.of(context).colorScheme.secondary),
         borderRadius: BorderRadius.circular(18),
       ),
       child: Shimmer(
         duration: const Duration(seconds: 3),
         interval: const Duration(seconds: 1),
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.primary,
         colorOpacity: 0.5,
         enabled: true,
         direction: const ShimmerDirection.fromLTRB(),

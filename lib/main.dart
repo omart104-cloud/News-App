@@ -6,7 +6,8 @@ import 'package:news_c17_st/di.dart' show configureDependencies;
 import 'package:news_c17_st/screens/home_screen.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
-import 'core/internetchecker.dart';
+import 'package:news_c17_st/core/internetchecker.dart';
+import 'package:news_c17_st/core/theme/my_theme_data.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,6 +35,9 @@ class MyApp extends StatelessWidget {
     return GlobalLoaderOverlay(
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
+        themeMode: ThemeCubit.get(context).themeMode,
+        theme: MyThemeData.lightTheme,
+        darkTheme: MyThemeData.darkTheme,
         routes: {HomeScreen.routeName: (context) => HomeScreen()},
       ),
     );
