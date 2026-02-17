@@ -16,7 +16,7 @@ class ArticleDetailsBottomSheet extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: Colors.black,
+          color: Theme.of(context).colorScheme.secondary,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
@@ -49,7 +49,7 @@ class ArticleDetailsBottomSheet extends StatelessWidget {
                     fontSize: 14,
                     height: 1.5,
                     fontWeight: FontWeight.w500,
-                    color: Colors.white,
+                    color:Theme.of(context).colorScheme.primary,
                   ),
                 ),
               ),
@@ -59,8 +59,8 @@ class ArticleDetailsBottomSheet extends StatelessWidget {
               width: double.infinity,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.white,
-                  foregroundColor: Colors.black,
+                  backgroundColor: Theme.of(context).colorScheme.primary,
+                  foregroundColor: Theme.of(context).colorScheme.secondary,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),

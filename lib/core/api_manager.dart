@@ -132,6 +132,11 @@ class ApiManager {
           return Exception('No internet connection');
         }
         return Exception('Unexpected error occurred: ${error.message}');
+      // TODO: Handle this case.
+        throw UnimplementedError();
+      case DioExceptionType.transformTimeout:
+        // TODO: Handle this case.
+        throw UnimplementedError();
     }
   }
 

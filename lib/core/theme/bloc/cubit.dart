@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_c17_st/core/theme/base_theme.dart';
 import 'package:news_c17_st/core/theme/bloc/states.dart';
@@ -10,16 +11,16 @@ class ThemeCubit extends Cubit<ThemeStates> {
 
   static ThemeCubit get(context) => BlocProvider.of(context);
 
+  ThemeMode themeMode = ThemeMode.light;
   BaseColors baseColors = LightTheme();
 
-  changeTheme() {
-    emit(ThemeInitState());
-    if (baseColors is LightTheme) {
-      baseColors = DarkTheme();
-    } else {
+  void changeTheme(ThemeMode mode) {
+    themeMode = mode;
+    if (themeMode == ThemeMode.light) {
       baseColors = LightTheme();
+    } else {
+      baseColors = DarkTheme();
     }
-
     emit(ThemeChangedState());
   }
 }
