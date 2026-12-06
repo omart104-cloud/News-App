@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:news_c17_st/core/theme/bloc/cubit.dart';
-import 'package:news_c17_st/core/theme/light_theme.dart';
 
 class AppDrawer extends StatelessWidget {
   Function onDrawerClicked;
@@ -93,12 +92,8 @@ class AppDrawer extends StatelessWidget {
                               ),
                               borderRadius: BorderRadius.circular(16),
                             ),
-                            child: DropdownButton<String>(
-                              value:
-                                  ThemeCubit.get(context).baseColors
-                                      is LightTheme
-                                  ? 'light'
-                                  : 'dark',
+                            child: DropdownButton<ThemeMode>(
+                              value: ThemeCubit.get(context).themeMode,
                               isExpanded: true,
                               dropdownColor: Colors.grey.shade900,
                               style: GoogleFonts.inter(
@@ -113,17 +108,17 @@ class AppDrawer extends StatelessWidget {
                               ),
                               items: [
                                 DropdownMenuItem(
-                                  value: 'light',
+                                  value: ThemeMode.light,
                                   child: Text('Light '),
                                 ),
                                 DropdownMenuItem(
-                                  value: 'dark',
+                                  value: ThemeMode.dark,
                                   child: Text('Dark '),
                                 ),
                               ],
                               onChanged: (value) {
                                 if (value != null) {
-                                  ThemeCubit.get(context).changeTheme();
+                                  ThemeCubit.get(context).changeTheme(value);
                                   Navigator.pop(context);
                                 }
                               },

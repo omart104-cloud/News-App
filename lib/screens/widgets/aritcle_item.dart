@@ -20,8 +20,7 @@ class ArticleItem extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         margin: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: Colors.black),
+          border: Border.all(color:Theme.of(context).colorScheme.secondary),
           borderRadius: BorderRadius.circular(18),
         ),
         child: Column(
@@ -58,15 +57,17 @@ class ArticleItem extends StatelessWidget {
               style: GoogleFonts.inter(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                color: Colors.black,
+                color: Theme.of(context).colorScheme.secondary,
               ),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  "By: ${article.author ?? "Unknown"}",
-                  style: GoogleFonts.inter(color: Colors.grey.shade600),
+                Expanded(
+                  child: Text(
+                    "By: ${article.author ?? "Unknown"}",
+                    style: GoogleFonts.inter(color: Colors.grey.shade600),
+                  ),
                 ),
                 Text(
                   article.publishedAt?.substring(0, 10) ?? "",

@@ -1,17 +1,25 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:news_c17_st/domain/usecase/get_news_data_usecase.dart';
+import 'package:news_c17_st/domain/usecase/get_sources_usecase.dart';
+import 'package:news_c17_st/domain/usecase/search_news_usecase.dart';
 import 'package:news_c17_st/models/category_model.dart';
 import 'package:news_c17_st/models/news_response.dart';
 import 'package:news_c17_st/models/sources_response.dart';
-import 'package:news_c17_st/repository/home_repo.dart';
 import 'package:news_c17_st/screens/bloc/states.dart';
 
 @lazySingleton
 class HomeCubit extends Cubit<HomeStates> {
-  HomeRepo repo;
+  final GetSourcesUseCase getSourcesUseCase;
+  final GetNewsDataUseCase getNewsDataUseCase;
+  final SearchNewsUseCase searchNewsUseCase;
 
-  HomeCubit(this.repo) : super(HomeInitState());
+  HomeCubit(
+    this.getSourcesUseCase,
+    this.getNewsDataUseCase,
+    this.searchNewsUseCase,
+  ) : super(HomeInitState());
 
   static HomeCubit get(context) => BlocProvider.of(context);
 
@@ -50,7 +58,7 @@ class HomeCubit extends Cubit<HomeStates> {
   Future<void> getNewsData(String sourceId) async {
     emit(GetNewsLoadingState());
     try {
-      NewsResponse newsResponse = await repo.getNewsData(sourceId);
+      NewsResponse newsResponse = await getNewsDataUseCase(sourceId);
 
       articles = newsResponse.articles ?? [];
       emit(GetNewsSuccessState());
@@ -62,7 +70,8 @@ class HomeCubit extends Cubit<HomeStates> {
   Future<void> getSources(String categoryId) async {
     emit(GetSourcesLoadingState());
     try {
-      SourcesResponse sourcesResponse = await repo.getSources(categoryId);
+      selectedIndex = 0;
+      SourcesResponse sourcesResponse = await getSourcesUseCase(categoryId);
       sources = sourcesResponse.sources ?? [];
 
       emit(GetSourcesSuccessState());
@@ -70,14 +79,14 @@ class HomeCubit extends Cubit<HomeStates> {
         getNewsData(sources[selectedIndex].id ?? "");
       }
     } catch (e) {
-      emit(GetSourcesErrorState());
+      emit(GetSourcesErrorState(e.toString()));
     }
   }
 
   Future<void> searchNews(String query) async {
     emit(SearchLoadingState());
     try {
-      NewsResponse newsResponse = await repo.searchNews(query);
+      NewsResponse newsResponse = await searchNewsUseCase(query);
       articles = newsResponse.articles ?? [];
       emit(SearchSuccessState());
     } catch (e) {

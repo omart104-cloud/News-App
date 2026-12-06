@@ -23,35 +23,39 @@ class _SearchWidgetState extends State<SearchWidget> {
   Widget build(BuildContext context) {
     return TextField(
       controller: searchController,
+      cursorColor: Theme.of(context).colorScheme.secondary,
+
       autofocus: true,
-      style: const TextStyle(color: Colors.black),
+      style:  TextStyle(color: Theme.of(context).colorScheme.secondary),
       decoration: InputDecoration(
-        prefixIcon: const Icon(Icons.search, color: Colors.black),
+        prefixIcon:  Icon(Icons.search, color: Theme.of(context).colorScheme.secondary),
         hintText: "Search",
-        hintStyle: const TextStyle(color: Colors.black),
+        hintStyle:  TextStyle(color: Theme.of(context).colorScheme.secondary),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: Colors.black),
+          borderSide:  BorderSide(color:Theme.of(context).colorScheme.secondary),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: Colors.black),
+          borderSide:  BorderSide(color: Theme.of(context).colorScheme.secondary),
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: Colors.black),
+          borderSide:  BorderSide(color: Theme.of(context).colorScheme.secondary),
         ),
-        fillColor: Colors.white,
+        fillColor: Theme.of(context).colorScheme.primary,
+
         filled: true,
         contentPadding: const EdgeInsets.symmetric(horizontal: 20),
         suffixIcon: IconButton(
-          icon: const Icon(Icons.close, color: Colors.black),
+          icon:  Icon(Icons.close, color: Theme.of(context).colorScheme.secondary),
           onPressed: () {
             searchController.clear();
             widget.onClose();
           },
         ),
       ),
+
       onSubmitted: (value) {
         if (value.isNotEmpty) {
           HomeCubit.get(context).searchNews(value);
